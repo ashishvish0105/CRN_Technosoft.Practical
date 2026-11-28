@@ -9,8 +9,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.JsonWebTokens;
-using System.Security.Claims;
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 
 namespace CRN_Technosoft.API.Controllers
 {
@@ -45,7 +45,7 @@ namespace CRN_Technosoft.API.Controllers
                 tokenResponse));
         }
 
-        [HttpPost("Login")]
+        [HttpPost("login")]
         [AllowAnonymous]
         [EnableRateLimiting("Authentication")]
         public async Task<ActionResult<ApiResponseModel>> Login(
@@ -180,6 +180,7 @@ namespace CRN_Technosoft.API.Controllers
             return int.TryParse(subject, out var authenticatedUserId)
                 && authenticatedUserId == userId;
         }
+
     }
 
 }

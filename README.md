@@ -35,7 +35,7 @@ dotnet user-secrets set "JwtSettings:SecretKey" "<random secret of at least 32 b
 dotnet run --project .\CRN_Technosoft.Practical\CRN_Technosoft.API
 ```
 
-In Development, the API creates the database schema if no EF migrations have been added; otherwise it applies pending migrations. Browse to `https://localhost:7047/swagger` or `http://localhost:5098/swagger`.
+In Development, the API applies pending EF Core migrations when migrations are available; otherwise, it creates the schema for a fresh local database. Browse to `https://localhost:7047/swagger` or `http://localhost:5098/swagger`.
 
 To create migrations from Visual Studio's Package Manager Console, target the Infrastructure project (where `ApplicationDbContext` is defined) and use the API as the startup project:
 
@@ -87,4 +87,4 @@ dotnet test .\CRN_Technosoft.Practical\CRN_Technosoft.Practical.sln
 
 Build the API image with `docker compose build api` or build from the solution root with `docker build -f .\CRN_Technosoft.API\Dockerfile .`. Set `ASPNETCORE_ENVIRONMENT=Production`, provide database/JWT secrets through a managed secret store, terminate HTTPS at a trusted TLS endpoint, and apply reviewed EF Core migrations as a deployment step. Do not expose SQL Server publicly in production.
 
-The current project has no committed EF Core migration history. Development and Compose create a new database with `EnsureCreated`; this is only suitable for a fresh local database. Generate and review an initial EF Core migration, and migrate any existing database (including the audit column type change), before deploying to a persistent production database.
+An initial EF Core migration is included. Review and apply migrations to persistent production databases as a deployment step; production startup intentionally does not change the database schema automatically.
