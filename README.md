@@ -1,4 +1,4 @@
-# CRN Technosoft Product API
+<img width="1912" height="1016" alt="image" src="https://github.com/user-attachments/assets/a5267b5a-f650-4e58-b5f1-61c895cfcf1c" /># CRN Technosoft Product API
 
 A .NET 8 ASP.NET Core Web API for managing products and their inventory items. The solution uses a layered design: API controllers, MediatR application handlers, domain entities/repository contracts, and EF Core SQL Server infrastructure.
 
@@ -88,3 +88,4 @@ dotnet test .\CRN_Technosoft.Practical\CRN_Technosoft.Practical.sln
 Build the API image with `docker compose build api` or build from the solution root with `docker build -f .\CRN_Technosoft.API\Dockerfile .`. Set `ASPNETCORE_ENVIRONMENT=Production`, provide database/JWT secrets through a managed secret store, terminate HTTPS at a trusted TLS endpoint, and apply reviewed EF Core migrations as a deployment step. Do not expose SQL Server publicly in production.
 
 An initial EF Core migration is included. Review and apply migrations to persistent production databases as a deployment step; production startup intentionally does not change the database schema automatically.
+
